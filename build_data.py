@@ -16,6 +16,33 @@ except ImportError:
 EXCEL = os.path.expanduser('~/Documents/Zastrahovki8 Agent.xlsx')
 OUT = os.path.expanduser('~/zastrahovki-app/data.json')
 
+# ⭐ СКРИТИ КОЛИ — остават в Excel, но НЕ се показват в приложението.
+#    Съпоставя се по марка+модел (без значение от главни/малки букви или кирилица).
+#    За да върнеш кола: махни реда от този списък.
+HIDDEN_CARS = [
+    'Аston Martin',   # Kosyo — вече не се застрахова (2026-12)
+]
+
+def norm_key(s):
+    """Нормализира текст за сравнение: кирилица→латиница, малки букви, без интервали."""
+    if s is None: return ''
+    t = str(s)
+    # кирилски букви, които изглеждат като латински
+    t = t.translate(str.maketrans({
+        'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P',
+        'Т':'T','Х':'X','У':'Y','а':'a','в':'b','с':'c','е':'e','о':'o','р':'p','х':'x','у':'y',
+    }))
+    return re.sub(r'\s+', '', t).lower()
+
+HIDDEN_KEYS = [norm_key(h) for h in HIDDEN_CARS]
+
+def is_hidden(make, model):
+    k = norm_key(f'{make or ""}{model or ""}')
+    for h in HIDDEN_KEYS:
+        if h and (h in k or k in h):
+            return True
+    return False
+
 MONTHS = ['януари','февруари','март','април','май','юни','юли','август',
           'септември','октомври','ноември','декември']
 
@@ -329,6 +356,10 @@ def main():
         parts = make_model.split(' ', 1)
         make = parts[0] if parts else ''
         model = parts[1] if len(parts) > 1 else ''
+
+        # ⭐ Скрита кола (напр. Aston Martin) → пропусни целия ред
+        if is_hidden(make, model):
+            continue
         if plate:
             if plate not in cars:
                 cars[plate] = {'id':'car'+str(carseq), 'clientId':cid, 'make':make, 'model':model,
