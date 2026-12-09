@@ -92,6 +92,7 @@
   </div>
   <nav class="tabs">
     <button data-tab="scheduled" class="active">📅 Предстоящи</button>
+    <button data-tab="table">📋 Таблица</button>
     <button data-tab="today">✅ За днес</button>
     <button data-tab="finance">💰 Финанси</button>
     <button data-tab="offer">🧾 Оферта</button>
@@ -274,6 +275,7 @@ function render(){
   var main=$('main');
   if(searchTerm && searchTerm.trim().length>=2){ renderSearch(); return; }
   if(currentTab==='scheduled') renderScheduled();
+  else if(currentTab==='table') renderTable();
   else if(currentTab==='today') renderToday();
   else if(currentTab==='finance') renderFinance();
   else if(currentTab==='offer') renderOffer();
@@ -346,6 +348,55 @@ function renderScheduled(){
       +'</div>';
   });
   $('main').innerHTML=html;
+}
+
+/* ===== 📋 ТАБЛИЦА — едно към едно от Excel, БЕЗ филтри ===== */
+function renderTable(){
+  var rows = DATA.tableRows || [];
+  var months = DATA.tableMonths || [];
+  var html = '<div class="section-title">📋 Списък от таблицата</div>';
+  html += '<div class="meta" style="color:var(--muted);font-size:12px;margin-bottom:10px;">'
+       + 'Всички редове от Excel, както са — без филтри. ('+rows.length+' реда)</div>';
+
+  if(!rows.length){
+    $('main').innerHTML = html + '<div class="empty">Няма данни.</div>';
+    return;
+  }
+
+  // групирай по месец
+  var byMonth = {};
+  rows.forEach(function(r){
+    var m = r.month || '—';
+    (byMonth[m] = byMonth[m] || []).push(r);
+  });
+
+  var order = months.filter(function(m){ return byMonth[m]; });
+  Object.keys(byMonth).forEach(function(m){ if(order.indexOf(m)===-1) order.push(m); });
+
+  order.forEach(function(m){
+    var list = byMonth[m];
+    html += '<div class="section-title" style="margin-top:18px;">'+esc(m)+' ('+list.length+')</div>';
+    list.forEach(function(r){
+      var d = pd(r.date);
+      var dstr = d ? (('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()) : '—';
+      var dleft = daysUntil(r.date);
+      var col = dleft===null?'var(--muted)':(dleft<0?'var(--danger)':(dleft<=7?'var(--warn)':'var(--accent2)'));
+
+      var typBadge = r.type==='ГО' ? '<span class="badge go">ГО</span>'
+                   : (r.type==='КАСКО' ? '<span class="badge kasko">КАСКО</span>' : '');
+
+      html += '<div class="list-item" style="padding:9px 11px;cursor:pointer;" onclick="openCar(\''+r.carId+'\')">'
+        + '<div class="name" style="font-size:14px;">🚗 '+esc(r.car||'—')+' <span style="color:var(--gold);">'+esc(r.plate||'')+'</span> '+typBadge+'</div>'
+        + '<div class="meta" style="font-size:13px;">👤 '+esc(r.client||'—')+'</div>'
+        + '<div class="meta" style="font-size:13px;">📅 <b style="color:'+col+';">'+dstr+'</b>'
+        + (r.vnoska?' · 💳 '+esc(r.vnoska):'')
+        + (r.suma?' · 💰 '+money(r.suma):'')
+        + (r.polica?' · №'+esc(r.polica):'')
+        + '</div></div>';
+    });
+  });
+
+  $('main').innerHTML = html;
 }
 
 function renderToday(){

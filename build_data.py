@@ -312,6 +312,8 @@ def main():
     policies = []
     events = []
     finance = []   # ЗА ФИНАНСИТЕ: всеки ред с печалба, БЕЗ дедупликация
+    table_rows = []  # 📋 ЕДНО КЪМ ЕДНО от Excel — без филтри, като е снимано
+    table_months = []
     cseq = 0; carseq = 0; pseq = 0
     month = None
 
@@ -340,7 +342,9 @@ def main():
         if not name_s: continue
         mo = norm_month(name_s)
         if mo:
-            month = mo; continue
+            month = mo
+            if mo not in table_months: table_months.append(mo)
+            continue
         cname = clean_name(name_s)
         if cname is None: continue
 
@@ -374,6 +378,25 @@ def main():
                              'year':'', 'plate':'', 'vin':'', 'notes':'', 'address':''}
                 carseq += 1
             carid = cars[key]['id']
+
+        # 📋 ЗАПАЗИ СУРОВИЯ РЕД за секцията „Таблица" (без филтри)
+        _pol = str(v[4]).strip() if v[4] else ''
+        _end = to_date(v[6])
+        _vn  = str(v[5]).strip() if v[5] else ''
+        _sum = v[7] if v[7] not in (None, '') else (v[3] if v[3] not in (None, '') else '')
+        table_rows.append({
+            'month': month or '',
+            'client': cname,
+            'car': make_model,
+            'plate': plate,
+            'polica': _pol,
+            'vnoska': (_vn if _vn and _vn != '1.0' else ''),
+            'date': _end or '',
+            'suma': str(_sum) if _sum != '' else '',
+            'type': ('ГО' if _pol.startswith('BG/') else ('КАСКО' if _pol else '')),
+            'carId': carid,
+            'row': v[0] is not None and len(table_rows) + 2 or (len(table_rows) + 2)
+        })
 
         # полица
         polno = str(v[4]).strip() if v[4] else ''
@@ -437,6 +460,8 @@ def main():
         'cars': list(cars.values()),
         'policies': policies,
         'events': drop_impossible_installments(dedup_events(events)),
+        'tableRows': table_rows,
+        'tableMonths': table_months,
         'finance': {
             'byMonth': {k: round(v, 2) for k, v in fin_by_month.items()},
             'total': round(sum(fin_by_month.values()), 2),
