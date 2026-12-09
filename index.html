@@ -210,13 +210,13 @@ function getClient(id){ return DATA.clients.filter(function(c){return String(c.i
 function getCar(id){ return DATA.cars.filter(function(c){return String(c.id)===String(id);})[0]; }
 function carsForClient(id){ return DATA.cars.filter(function(c){return String(c.clientId)===String(id);}); }
 function policiesForCar(id){
-  /* Показва САМО актуалните полици (не са изтекли).
-     Изтекли = крайна дата < днес − 60 дни (дава 2 месеца толеранс за скоро изтекли). */
+  /* Показва актуалните полици + скоро изтекли (до 90 дни назад),
+     за да се вижда какво е изтекло, ако не е подновено. */
   return DATA.policies.filter(function(p){
     if(String(p.carId)!==String(id)) return false;
     var d=daysUntil(p.endDate);
     if(d===null) return true;
-    return d >= -60;        // изтекли преди повече от 60 дни → скрити
+    return d >= -90;        // изтекли преди повече от 90 дни → скрити
   });
 }
 function isGo(p){ return String(p.type||'').toUpperCase().indexOf('ГО')>=0 || String(p.polica||'').indexOf('BG/')===0; }
@@ -306,7 +306,18 @@ function actionBtns(kind,id,issued,done,carId){
 function stToggle(k,id,carId){ toggle(k,id); toast('Запазено'); render(); if(carId) openCar(carId); }
 
 function renderScheduled(){
-  var ev=allEvents().filter(function(x){ return daysUntil(x.date)>=0; });
+  /* ⭐ ВАЖНО: вноска НЕ изчезва само защото датата е минала.
+     Тя остава видима (като „Просрочена") докато НЕ бъде отбелязана като платена.
+     Полица (подновяване) също остава, докато не се отбележи „Платена"/„Подновена",
+     но не по-стара от 180 дни (за да не се трупат древни записи). */
+  var ev=allEvents().filter(function(x){
+    var d=daysUntil(x.date);
+    if(d===null) return false;
+    if(x.kind==='event') return true;        // вноски: винаги (платените вече са филтрирани)
+    return d >= -180;                        // подновявания: до 6 месеца назад
+  });
+  // подреди: най-старото (просроченото) първо
+  ev.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
   var html='<div class="section-title">📅 Предстоящи събития ('+ev.length+')</div>';
   if(!ev.length){ html+='<div class="empty">Няма предстоящи събития.</div>'; $('main').innerHTML=html; return; }
   ev.forEach(function(x){
@@ -326,10 +337,11 @@ function renderScheduled(){
       acts = actionBtns('v', vDueKey(x.e), vIssue(x.e), vPaid(x.e));
       click="openCar('"+(x.e.carId||'')+"')";
     }
+    var when = d===0 ? 'днес' : (d>0 ? 'след '+d+' дн.' : 'просрочено с '+Math.abs(d)+' дн.');
     html+='<div class="list-item" onclick="'+click+'">'
       +'<div class="name">'+x.label+typ+pill+urg+'</div>'
       +'<div class="meta">'+esc(x.c?x.c.name:'—')+' · '+esc(x.sub)+'</div>'
-      +'<div class="meta">📅 '+fmtDate(x.date)+' (след '+d+' дн.)'+(x.amount?' · 💰 '+money(x.amount):'')+'</div>'
+      +'<div class="meta">📅 '+fmtDate(x.date)+' ('+when+')'+(x.amount?' · 💰 '+money(x.amount):'')+'</div>'
       +acts
       +'</div>';
   });
