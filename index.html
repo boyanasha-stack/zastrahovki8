@@ -210,13 +210,13 @@ function getClient(id){ return DATA.clients.filter(function(c){return String(c.i
 function getCar(id){ return DATA.cars.filter(function(c){return String(c.id)===String(id);})[0]; }
 function carsForClient(id){ return DATA.cars.filter(function(c){return String(c.clientId)===String(id);}); }
 function policiesForCar(id){
-  /* Показва актуалните полици + скоро изтекли (до 90 дни назад),
-     за да се вижда какво е изтекло, ако не е подновено. */
+  /* Показва актуалните полици + изтекли до 1 година назад.
+     Изтекли преди повече от година → скрити (не са актуални). */
   return DATA.policies.filter(function(p){
     if(String(p.carId)!==String(id)) return false;
     var d=daysUntil(p.endDate);
     if(d===null) return true;
-    return d >= -90;        // изтекли преди повече от 90 дни → скрити
+    return d >= -365;       // по-старо от 1 година → скрито
   });
 }
 function isGo(p){ return String(p.type||'').toUpperCase().indexOf('ГО')>=0 || String(p.polica||'').indexOf('BG/')===0; }
@@ -306,15 +306,15 @@ function actionBtns(kind,id,issued,done,carId){
 function stToggle(k,id,carId){ toggle(k,id); toast('Запазено'); render(); if(carId) openCar(carId); }
 
 function renderScheduled(){
-  /* ⭐ ВАЖНО: вноска НЕ изчезва само защото датата е минала.
-     Тя остава видима (като „Просрочена") докато НЕ бъде отбелязана като платена.
-     Полица (подновяване) също остава, докато не се отбележи „Платена"/„Подновена",
-     но не по-стара от 180 дни (за да не се трупат древни записи). */
+  /* ⭐ Вноска НЕ изчезва само защото датата е минала — остава като „Просрочена",
+     докато не бъде отбелязана като платена.
+     НО: не показваме нищо по-старо от 1 година (365 дни), за да не излизат
+     вноски от 2023 г. Правилото важи и за вноски, и за подновявания. */
+  var HORIZON_BACK = 365;
   var ev=allEvents().filter(function(x){
     var d=daysUntil(x.date);
     if(d===null) return false;
-    if(x.kind==='event') return true;        // вноски: винаги (платените вече са филтрирани)
-    return d >= -180;                        // подновявания: до 6 месеца назад
+    return d >= -HORIZON_BACK;       // по-старо от 1 година → скрито
   });
   // подреди: най-старото (просроченото) първо
   ev.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
