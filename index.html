@@ -83,6 +83,15 @@
   .offer-box{white-space:pre-wrap; background:var(--card2); border:1px solid var(--line);
     border-radius:10px; padding:12px; font-size:14px; margin-top:10px;}
   .status-pill{display:inline-block; padding:3px 10px; border-radius:20px; font-size:12px; font-weight:700;}
+  /* Обобщен блок в досието */
+  .sum-grid{display:flex; gap:8px; margin-bottom:8px;}
+  .sum-card{flex:1; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 12px;}
+  .sum-title{font-size:12px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.3px;}
+  .sum-val{font-size:18px; font-weight:800; margin-top:2px;}
+  .sum-sub{font-size:12px; margin-top:1px;}
+  .sum-inst{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:8px;}
+  .sum-inst-row{display:flex; justify-content:space-between; gap:6px; padding:4px 0; font-size:13px; align-items:baseline;}
+  .sum-zs{background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:8px 12px; margin-bottom:8px; font-size:14px;}
 </style>
 </head>
 <body>
@@ -558,6 +567,73 @@ function showModal(html){ $('modal').innerHTML=html; $('modal').style.display='b
 function closeModal(){ $('modal').style.display='none'; $('modalBg').classList.remove('show'); }
 function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},1800); }
 
+/* ===== 📌 ОБОБЩЕН БЛОК В ДОСИЕТО: КАСКО · ГО · ВНОСКИ ===== */
+function carSummaryHtml(car, pols){
+  var kasko = null, go = null;
+  pols.forEach(function(p){
+    if(p.watchOnly) return;
+    if(isGo(p)) { if(!go || String(p.endDate)>String(go.endDate)) go = p; }
+    else { if(!kasko || String(p.endDate)>String(kasko.endDate)) kasko = p; }
+  });
+  if(!kasko && !go) return '';
+
+  function card(p, title, icon){
+    if(!p) return '<div class="sum-card" style="opacity:.5"><div class="sum-title">'+icon+' '+title+'</div><div class="sum-val" style="color:var(--muted)">няма</div></div>';
+    var d = daysUntil(p.endDate);
+    var col = d===null?'var(--muted)':(d<0?'var(--danger)':(d<=7?'var(--danger)':(d<=30?'var(--warn)':'var(--accent2)')));
+    var left = d===null?'':(d<0?('изтекла преди '+Math.abs(d)+' дн.'):(d===0?'изтича ДНЕС':'остават '+d+' дн.'));
+    return '<div class="sum-card" onclick="openPolicy(\''+p.id+'\')" style="cursor:pointer">'
+      +'<div class="sum-title">'+icon+' '+title+'</div>'
+      +'<div class="sum-val" style="color:'+col+';">'+fmtDate(p.endDate)+'</div>'
+      +'<div class="sum-sub" style="color:'+col+';">'+left+'</div>'
+      +'</div>';
+  }
+
+  var html = '<div class="detail-block" style="border-top:none;padding-top:4px;margin-top:10px;">';
+  html += '<div class="sum-grid">' + card(kasko, 'КАСКО', '🛡️') + card(go, 'Гражданска', '🚙') + '</div>';
+
+  // КАСКО на вноски → кога и колко
+  if(kasko){
+    var inst = DATA.events.filter(function(e){
+      return e.type==='Вноска' && String(e.carId)===String(kasko.carId) && (String(e.policyId)===String(kasko.id) || Math.abs(e.date.localeCompare(kasko.endDate))>0);
+    }).filter(function(e){ return String(e.policyId)===String(kasko.id); });
+    if(inst.length){
+      inst.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+      var paidCnt = 0, next = null;
+      inst.forEach(function(e){ if(vPaid(e)) paidCnt++; else if(!next && daysUntil(e.date)!==null) next = e; });
+      html += '<div class="sum-inst">';
+      html += '<div class="sum-title" style="margin-bottom:6px;">💳 КАСКО на вноски · '+inst.length+' бр. <span style="color:var(--muted);font-weight:400;">(платени '+paidCnt+'/'+inst.length+')</span></div>';
+      inst.forEach(function(e){
+        var dd = daysUntil(e.date), paid = vPaid(e), iss = vIssue(e);
+        var c = paid?'var(--accent2)':(dd!==null&&dd<0?'var(--danger)':(dd!==null&&dd<=7?'var(--warn)':'var(--text)'));
+        var mark = paid?'✅':(iss?'📄':'');
+        var whens = dd===null?'':(dd<0?('просрочена с '+Math.abs(dd)+' дн.'):(dd===0?'днес':'след '+dd+' дн.'));
+        html += '<div class="sum-inst-row">'
+          +'<span>'+(e.no||'')+'/'+(e.of||'')+' '+mark+'</span>'
+          +'<span style="color:'+c+';">'+fmtDate(e.date)+'</span>'
+          +'<span style="color:'+c+';">'+(e.amount?money(e.amount):'—')+'</span>'
+          +'<span style="color:var(--muted);font-size:11px;">'+whens+'</span>'
+          +'</div>';
+      });
+      html += '</div>';
+    } else {
+      // еднократно
+      html += '<div class="sum-inst"><div class="sum-title">💳 Еднократно плащане</div>'
+        +'<div class="sum-inst-row"><span>—</span><span>—</span><span style="color:var(--accent2);font-weight:700;">'+money(kasko.suma_client||kasko.suma)+'</span><span style="color:var(--muted);font-size:11px;">за клиента</span></div></div>';
+    }
+  }
+
+  // Застрахователна сума (ако има)
+  if(kasko && kasko.sum_insured){
+    html += '<div class="sum-zs"><span style="color:var(--muted);font-size:12px;">Застрахователна сума</span> <b>'+money(kasko.sum_insured)+'</b></div>';
+  } else {
+    html += '<div class="sum-zs" style="color:var(--muted);font-size:12px;">Застрахователна сума: <i>не е въведена</i></div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
 function openClient(id){
   var c=getClient(id); if(!c) return;
   var myc=carsForClient(id);
@@ -586,9 +662,11 @@ function openCar(id){
     +'<h2>🚗 '+esc((car.make||'')+' '+(car.model||''))+' <span style="color:var(--gold);font-weight:700;">'+esc(car.plate||'')+'</span></h2>'
     +'<div class="meta" style="color:var(--muted)">👤 '+esc(own?own.name:'—')+'</div>'
     +(car.vin?'<div class="meta" style="color:var(--muted)">VIN: '+esc(car.vin)+'</div>':'')
-    +'<div class="field"><label>Адрес за пращане на полица</label><input id="car-addr" value="'+esc(car.address||'')+'" placeholder="адрес..."></div>'
-    +'<button class="btn btn-primary" onclick="saveCarField(\''+car.id+'\',\'address\',document.getElementById(\'car-addr\').value)">Запази адрес</button>'
-    +'<div class="detail-block"><h3>Полици ('+pols.length+' актуални)</h3>'+polHtml+oldBtn+'</div>'
+    + carSummaryHtml(car, pols)
+    +'<div class="detail-block"><h3>📄 Полици ('+pols.length+' актуални)</h3>'+polHtml+oldBtn+'</div>'
+    +'<div class="detail-block"><h3>🏠 Адрес за пращане</h3>'
+    +'<div class="field"><input id="car-addr" value="'+esc(car.address||'')+'" placeholder="адрес..."></div>'
+    +'<button class="btn btn-primary" onclick="saveCarField(\''+car.id+'\',\'address\',document.getElementById(\'car-addr\').value)">Запази адрес</button></div>'
     +'<div class="detail-block"><h3>📎 Документи и снимки</h3>'
     +'<div id="docList-'+car.id+'">'+docsHtml(car)+'</div>'
     +'<input type="file" id="docFile-'+car.id+'" multiple accept="image/*,application/pdf" style="display:none" onchange="uploadDocs(\''+car.id+'\',this)">'

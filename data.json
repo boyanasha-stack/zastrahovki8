@@ -431,18 +431,6 @@
    "name": "Kalin Milev Cupra2",
    "phone": "",
    "notes": ""
-  },
-  {
-   "id": "c72",
-   "name": "Kosyo Anto",
-   "phone": "",
-   "notes": ""
-  },
-  {
-   "id": "c73",
-   "name": "Kosyo Petya",
-   "phone": "",
-   "notes": ""
   }
  ],
  "cars": [
@@ -1713,17 +1701,6 @@
   },
   {
    "id": "car115",
-   "clientId": "c72",
-   "make": "Outlender",
-   "model": "",
-   "year": "",
-   "plate": "CA4635TM",
-   "vin": "",
-   "notes": "",
-   "address": ""
-  },
-  {
-   "id": "car116",
    "clientId": "c3",
    "make": "Peugeot",
    "model": "208",
@@ -1734,18 +1711,7 @@
    "address": ""
   },
   {
-   "id": "car117",
-   "clientId": "c73",
-   "make": "LExus",
-   "model": "",
-   "year": "",
-   "plate": "CB0690CM",
-   "vin": "",
-   "notes": "",
-   "address": ""
-  },
-  {
-   "id": "car118",
+   "id": "car116",
    "clientId": "c63",
    "make": "Audi",
    "model": "SQ7",
@@ -1756,7 +1722,7 @@
    "address": ""
   },
   {
-   "id": "car119",
+   "id": "car117",
    "clientId": "c35",
    "make": "Kia",
    "model": "",
@@ -2465,10 +2431,10 @@
    "type": "КАСКО",
    "polica": "1012510010481",
    "endDate": "2026-09-02",
-   "vnoska": "1,2,3/4",
+   "vnoska": "3/4",
    "suma": "80.26",
    "suma_client": "80.26",
-   "profit": "66.974902",
+   "profit": "34.621961",
    "commission": "0.22",
    "month": "Март",
    "watchOnly": false
@@ -2510,7 +2476,7 @@
    "type": "КАСКО",
    "polica": "1012510014521",
    "endDate": "2026-12-07",
-   "vnoska": "1,2,3,4/4",
+   "vnoska": "2,3,4/4",
    "suma": "129.01",
    "suma_client": "129.01",
    "profit": "83.477059",
@@ -2543,7 +2509,7 @@
    "vnoska": "1,2,3,4/4",
    "suma": "484.5",
    "suma_client": "437",
-   "profit": "144.430588",
+   "profit": "142.017647",
    "commission": "0.22",
    "month": "Март",
    "watchOnly": false
@@ -2588,7 +2554,7 @@
    "vnoska": "2,3,4/4",
    "suma": "91.27",
    "suma_client": "91.27",
-   "profit": "78.742745",
+   "profit": "59.057059",
    "commission": "0.22",
    "month": "Март",
    "watchOnly": false
@@ -3398,7 +3364,7 @@
    "vnoska": "1,2,3,4/4",
    "suma": "270.54",
    "suma_client": "270.54",
-   "profit": "328.901765",
+   "profit": "193.626765",
    "commission": "0.22",
    "month": "Юни",
    "watchOnly": false
@@ -3443,7 +3409,7 @@
    "vnoska": "1,2/4",
    "suma": "299",
    "suma_client": "299",
-   "profit": "193.470588",
+   "profit": "128.980392",
    "commission": "0.22",
    "month": "Юни",
    "watchOnly": false
@@ -3977,6 +3943,21 @@
    "id": "p147",
    "clientId": "c28",
    "carId": "car36",
+   "type": "КАСКО",
+   "polica": "1012610010569",
+   "endDate": "2027-09-02",
+   "vnoska": "1,2/4",
+   "suma": "75",
+   "suma_client": "75",
+   "profit": "32.352941",
+   "commission": "0.22",
+   "month": "Септември",
+   "watchOnly": false
+  },
+  {
+   "id": "p148",
+   "clientId": "c28",
+   "carId": "car36",
    "type": "ГО",
    "polica": "BG/",
    "endDate": "2027-09-04",
@@ -3989,7 +3970,7 @@
    "watchOnly": false
   },
   {
-   "id": "p148",
+   "id": "p149",
    "clientId": "c54",
    "carId": "car91",
    "type": "КАСКО",
@@ -4004,7 +3985,7 @@
    "watchOnly": false
   },
   {
-   "id": "p149",
+   "id": "p150",
    "clientId": "c55",
    "carId": "car92",
    "type": "КАСКО",
@@ -4019,7 +4000,7 @@
    "watchOnly": false
   },
   {
-   "id": "p150",
+   "id": "p151",
    "clientId": "c56",
    "carId": "car93",
    "type": "ГО",
@@ -4034,7 +4015,7 @@
    "watchOnly": false
   },
   {
-   "id": "p151",
+   "id": "p152",
    "clientId": "c56",
    "carId": "car93",
    "type": "КАСКО",
@@ -4049,7 +4030,7 @@
    "watchOnly": false
   },
   {
-   "id": "p152",
+   "id": "p153",
    "clientId": "c2",
    "carId": "car47",
    "type": "ГО",
@@ -4058,13 +4039,13 @@
    "vnoska": "1/1",
    "suma": "188.45",
    "suma_client": "188.45",
-   "profit": "44.381176",
+   "profit": "22.190588",
    "commission": "0.12",
    "month": "Септември",
    "watchOnly": false
   },
   {
-   "id": "p153",
+   "id": "p154",
    "clientId": "c57",
    "carId": "car94",
    "type": "ГО",
@@ -4079,7 +4060,7 @@
    "watchOnly": false
   },
   {
-   "id": "p154",
+   "id": "p155",
    "clientId": "c57",
    "carId": "car94",
    "type": "КАСКО",
@@ -4094,7 +4075,7 @@
    "watchOnly": false
   },
   {
-   "id": "p155",
+   "id": "p156",
    "clientId": "c58",
    "carId": "car95",
    "type": "ГО",
@@ -4109,7 +4090,7 @@
    "watchOnly": false
   },
   {
-   "id": "p156",
+   "id": "p157",
    "clientId": "c17",
    "carId": "car71",
    "type": "ГО",
@@ -4124,7 +4105,7 @@
    "watchOnly": false
   },
   {
-   "id": "p157",
+   "id": "p158",
    "clientId": "c58",
    "carId": "car95",
    "type": "КАСКО",
@@ -4139,7 +4120,7 @@
    "watchOnly": false
   },
   {
-   "id": "p158",
+   "id": "p159",
    "clientId": "c9",
    "carId": "car10",
    "type": "",
@@ -4154,7 +4135,7 @@
    "watchOnly": true
   },
   {
-   "id": "p159",
+   "id": "p160",
    "clientId": "c19",
    "carId": "car96",
    "type": "ГО",
@@ -4169,7 +4150,7 @@
    "watchOnly": false
   },
   {
-   "id": "p160",
+   "id": "p161",
    "clientId": "c6",
    "carId": "car6",
    "type": "ГО",
@@ -4184,7 +4165,7 @@
    "watchOnly": false
   },
   {
-   "id": "p161",
+   "id": "p162",
    "clientId": "c59",
    "carId": "car97",
    "type": "КАСКО",
@@ -4199,7 +4180,7 @@
    "watchOnly": false
   },
   {
-   "id": "p162",
+   "id": "p163",
    "clientId": "c60",
    "carId": "car98",
    "type": "ГО",
@@ -4214,7 +4195,7 @@
    "watchOnly": false
   },
   {
-   "id": "p163",
+   "id": "p164",
    "clientId": "c19",
    "carId": "car99",
    "type": "КАСКО",
@@ -4229,7 +4210,7 @@
    "watchOnly": false
   },
   {
-   "id": "p164",
+   "id": "p165",
    "clientId": "c19",
    "carId": "car99",
    "type": "ГО",
@@ -4244,7 +4225,7 @@
    "watchOnly": false
   },
   {
-   "id": "p165",
+   "id": "p166",
    "clientId": "c62",
    "carId": "car100",
    "type": "КАСКО",
@@ -4259,7 +4240,7 @@
    "watchOnly": false
   },
   {
-   "id": "p166",
+   "id": "p167",
    "clientId": "c62",
    "carId": "car100",
    "type": "ГО",
@@ -4274,7 +4255,7 @@
    "watchOnly": false
   },
   {
-   "id": "p167",
+   "id": "p168",
    "clientId": "c63",
    "carId": "car101",
    "type": "ГО",
@@ -4289,7 +4270,7 @@
    "watchOnly": false
   },
   {
-   "id": "p168",
+   "id": "p169",
    "clientId": "c63",
    "carId": "car101",
    "type": "КАСКО",
@@ -4304,7 +4285,7 @@
    "watchOnly": false
   },
   {
-   "id": "p169",
+   "id": "p170",
    "clientId": "c19",
    "carId": "car86",
    "type": "КАСКО",
@@ -4319,7 +4300,7 @@
    "watchOnly": false
   },
   {
-   "id": "p170",
+   "id": "p171",
    "clientId": "c3",
    "carId": "car85",
    "type": "КАСКО",
@@ -4334,7 +4315,7 @@
    "watchOnly": false
   },
   {
-   "id": "p171",
+   "id": "p172",
    "clientId": "c64",
    "carId": "car102",
    "type": "КАСКО",
@@ -4349,7 +4330,7 @@
    "watchOnly": false
   },
   {
-   "id": "p172",
+   "id": "p173",
    "clientId": "c20",
    "carId": "car25",
    "type": "КАСКО",
@@ -4364,7 +4345,7 @@
    "watchOnly": false
   },
   {
-   "id": "p173",
+   "id": "p174",
    "clientId": "c17",
    "carId": "car87",
    "type": "КАСКО",
@@ -4379,7 +4360,7 @@
    "watchOnly": false
   },
   {
-   "id": "p174",
+   "id": "p175",
    "clientId": "c19",
    "carId": "car103",
    "type": "ГО",
@@ -4394,7 +4375,7 @@
    "watchOnly": false
   },
   {
-   "id": "p175",
+   "id": "p176",
    "clientId": "c19",
    "carId": "car104",
    "type": "КАСКО",
@@ -4409,7 +4390,7 @@
    "watchOnly": false
   },
   {
-   "id": "p176",
+   "id": "p177",
    "clientId": "c19",
    "carId": "car104",
    "type": "ГО",
@@ -4424,7 +4405,7 @@
    "watchOnly": false
   },
   {
-   "id": "p177",
+   "id": "p178",
    "clientId": "c19",
    "carId": "car105",
    "type": "КАСКО",
@@ -4439,7 +4420,7 @@
    "watchOnly": false
   },
   {
-   "id": "p178",
+   "id": "p179",
    "clientId": "c19",
    "carId": "car105",
    "type": "ГО",
@@ -4454,7 +4435,7 @@
    "watchOnly": false
   },
   {
-   "id": "p179",
+   "id": "p180",
    "clientId": "c65",
    "carId": "car106",
    "type": "КАСКО",
@@ -4469,7 +4450,7 @@
    "watchOnly": false
   },
   {
-   "id": "p180",
+   "id": "p181",
    "clientId": "c66",
    "carId": "car107",
    "type": "КАСКО",
@@ -4484,7 +4465,7 @@
    "watchOnly": false
   },
   {
-   "id": "p181",
+   "id": "p182",
    "clientId": "c67",
    "carId": "car108",
    "type": "КАСКО",
@@ -4499,7 +4480,7 @@
    "watchOnly": false
   },
   {
-   "id": "p182",
+   "id": "p183",
    "clientId": "c68",
    "carId": "car109",
    "type": "КАСКО",
@@ -4514,7 +4495,7 @@
    "watchOnly": false
   },
   {
-   "id": "p183",
+   "id": "p184",
    "clientId": "c68",
    "carId": "car110",
    "type": "КАСКО",
@@ -4529,7 +4510,7 @@
    "watchOnly": false
   },
   {
-   "id": "p184",
+   "id": "p185",
    "clientId": "c3",
    "carId": "car80",
    "type": "КАСКО",
@@ -4544,7 +4525,7 @@
    "watchOnly": false
   },
   {
-   "id": "p185",
+   "id": "p186",
    "clientId": "c69",
    "carId": "car111",
    "type": "КАСКО",
@@ -4559,7 +4540,7 @@
    "watchOnly": false
   },
   {
-   "id": "p186",
+   "id": "p187",
    "clientId": "c69",
    "carId": "car111",
    "type": "ГО",
@@ -4574,7 +4555,7 @@
    "watchOnly": false
   },
   {
-   "id": "p187",
+   "id": "p188",
    "clientId": "c39",
    "carId": "car54",
    "type": "КАСКО",
@@ -4589,7 +4570,7 @@
    "watchOnly": false
   },
   {
-   "id": "p188",
+   "id": "p189",
    "clientId": "c68",
    "carId": "car112",
    "type": "КАСКО",
@@ -4604,7 +4585,7 @@
    "watchOnly": false
   },
   {
-   "id": "p189",
+   "id": "p190",
    "clientId": "c26",
    "carId": "car34",
    "type": "КАСКО",
@@ -4619,7 +4600,7 @@
    "watchOnly": false
   },
   {
-   "id": "p190",
+   "id": "p191",
    "clientId": "c27",
    "carId": "car35",
    "type": "КАСКО",
@@ -4634,7 +4615,7 @@
    "watchOnly": false
   },
   {
-   "id": "p191",
+   "id": "p192",
    "clientId": "c27",
    "carId": "car35",
    "type": "",
@@ -4649,7 +4630,7 @@
    "watchOnly": true
   },
   {
-   "id": "p192",
+   "id": "p193",
    "clientId": "c70",
    "carId": "car113",
    "type": "ГО",
@@ -4664,7 +4645,7 @@
    "watchOnly": false
   },
   {
-   "id": "p193",
+   "id": "p194",
    "clientId": "c70",
    "carId": "car113",
    "type": "КАСКО",
@@ -4679,7 +4660,7 @@
    "watchOnly": false
   },
   {
-   "id": "p194",
+   "id": "p195",
    "clientId": "c71",
    "carId": "car114",
    "type": "ГО",
@@ -4694,67 +4675,67 @@
    "watchOnly": false
   },
   {
-   "id": "p195",
-   "clientId": "c72",
-   "carId": "car115",
-   "type": "КАСКО",
-   "polica": "399.93",
-   "endDate": "2026-12-02",
-   "vnoska": "1/1",
-   "suma": "",
-   "suma_client": "",
-   "profit": "0.0",
-   "commission": "",
-   "month": "Декември",
-   "watchOnly": false
-  },
-  {
    "id": "p196",
    "clientId": "c3",
-   "carId": "car116",
+   "carId": "car115",
    "type": "КАСКО",
-   "polica": "1620.17",
-   "endDate": "2026-12-05",
+   "polica": "1012610014467",
+   "endDate": "2027-12-05",
    "vnoska": "1/1",
-   "suma": "",
-   "suma_client": "",
-   "profit": "0.0",
-   "commission": "",
+   "suma": "785.4",
+   "suma_client": "708.4",
+   "profit": "92.4",
+   "commission": "0.22",
    "month": "Декември",
    "watchOnly": false
   },
   {
    "id": "p197",
-   "clientId": "c73",
-   "carId": "car117",
-   "type": "",
-   "polica": "",
-   "endDate": "2026-12-04",
+   "clientId": "c30",
+   "carId": "car39",
+   "type": "КАСКО",
+   "polica": "1012610014627",
+   "endDate": "2027-12-07",
    "vnoska": "1/1",
-   "suma": "",
-   "suma_client": "",
-   "profit": "0.0",
-   "commission": "",
+   "suma": "495.72",
+   "suma_client": "495.72",
+   "profit": "106.92",
+   "commission": "0.22",
    "month": "Декември",
-   "watchOnly": true
+   "watchOnly": false
   },
   {
    "id": "p198",
    "clientId": "c30",
    "carId": "car39",
-   "type": "КАСКО",
-   "polica": "349.97",
-   "endDate": "2026-12-08",
-   "vnoska": "1/1",
+   "type": "",
+   "polica": "",
+   "endDate": "2027-12-08",
+   "vnoska": "",
    "suma": "",
-   "suma_client": "",
+   "suma_client": "0",
    "profit": "0.0",
-   "commission": "",
+   "commission": "0.22",
+   "month": "Декември",
+   "watchOnly": true
+  },
+  {
+   "id": "p199",
+   "clientId": "c2",
+   "carId": "car43",
+   "type": "КАСКО",
+   "polica": "1012610014990",
+   "endDate": "2027-12-13",
+   "vnoska": "1/4",
+   "suma": "91.27",
+   "suma_client": "91.27",
+   "profit": "19.685686",
+   "commission": "0.22",
    "month": "Декември",
    "watchOnly": false
   },
   {
-   "id": "p199",
+   "id": "p200",
    "clientId": "c71",
    "carId": "car114",
    "type": "КАСКО",
@@ -4769,14 +4750,14 @@
    "watchOnly": false
   },
   {
-   "id": "p200",
+   "id": "p201",
    "clientId": "c60",
    "carId": "car98",
    "type": "КАСКО",
-   "polica": "2060.18",
-   "endDate": "2026-12-15",
+   "polica": "1012610014922",
+   "endDate": "2027-12-15",
    "vnoska": "1/1",
-   "suma": "",
+   "suma": "1047.95",
    "suma_client": "",
    "profit": "0.0",
    "commission": "",
@@ -4784,7 +4765,7 @@
    "watchOnly": false
   },
   {
-   "id": "p201",
+   "id": "p202",
    "clientId": "c52",
    "carId": "car51",
    "type": "КАСКО",
@@ -4799,9 +4780,9 @@
    "watchOnly": false
   },
   {
-   "id": "p202",
+   "id": "p203",
    "clientId": "c63",
-   "carId": "car118",
+   "carId": "car116",
    "type": "",
    "polica": "",
    "endDate": "2026-12-23",
@@ -4814,9 +4795,9 @@
    "watchOnly": true
   },
   {
-   "id": "p203",
+   "id": "p204",
    "clientId": "c63",
-   "carId": "car118",
+   "carId": "car116",
    "type": "КАСКО",
    "polica": "8033.52",
    "endDate": "2026-12-23",
@@ -4829,9 +4810,9 @@
    "watchOnly": false
   },
   {
-   "id": "p204",
+   "id": "p205",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "КАСКО",
    "polica": "399.93",
    "endDate": "2026-12-23",
@@ -4844,9 +4825,9 @@
    "watchOnly": false
   },
   {
-   "id": "p205",
+   "id": "p206",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "КАСКО",
    "polica": "1150.97",
    "endDate": "2026-12-28",
@@ -7070,6 +7051,54 @@
   },
   {
    "id": "i184",
+   "policyId": "p178",
+   "clientId": "c28",
+   "carId": "car36",
+   "type": "Вноска",
+   "no": 1,
+   "of": 4,
+   "date": "2026-09-02",
+   "note": "",
+   "amount": "75"
+  },
+  {
+   "id": "i185",
+   "policyId": "p178",
+   "clientId": "c28",
+   "carId": "car36",
+   "type": "Вноска",
+   "no": 2,
+   "of": 4,
+   "date": "2026-12-02",
+   "note": "",
+   "amount": "75"
+  },
+  {
+   "id": "i186",
+   "policyId": "p178",
+   "clientId": "c28",
+   "carId": "car36",
+   "type": "Вноска",
+   "no": 3,
+   "of": 4,
+   "date": "2027-03-02",
+   "note": "",
+   "amount": "75"
+  },
+  {
+   "id": "i187",
+   "policyId": "p178",
+   "clientId": "c28",
+   "carId": "car36",
+   "type": "Вноска",
+   "no": 4,
+   "of": 4,
+   "date": "2027-06-02",
+   "note": "",
+   "amount": "75"
+  },
+  {
+   "id": "i188",
    "policyId": "p180",
    "clientId": "c54",
    "carId": "car91",
@@ -7081,7 +7110,7 @@
    "amount": "402.55"
   },
   {
-   "id": "i185",
+   "id": "i189",
    "policyId": "p180",
    "clientId": "c54",
    "carId": "car91",
@@ -7093,7 +7122,7 @@
    "amount": "402.55"
   },
   {
-   "id": "i186",
+   "id": "i190",
    "policyId": "p180",
    "clientId": "c54",
    "carId": "car91",
@@ -7105,7 +7134,7 @@
    "amount": "402.55"
   },
   {
-   "id": "i187",
+   "id": "i191",
    "policyId": "p180",
    "clientId": "c54",
    "carId": "car91",
@@ -7117,7 +7146,7 @@
    "amount": "402.55"
   },
   {
-   "id": "i188",
+   "id": "i192",
    "policyId": "p186",
    "clientId": "c56",
    "carId": "car93",
@@ -7129,7 +7158,7 @@
    "amount": "557.3094117647059"
   },
   {
-   "id": "i189",
+   "id": "i193",
    "policyId": "p186",
    "clientId": "c56",
    "carId": "car93",
@@ -7141,7 +7170,7 @@
    "amount": "557.3094117647059"
   },
   {
-   "id": "i190",
+   "id": "i194",
    "policyId": "p186",
    "clientId": "c56",
    "carId": "car93",
@@ -7153,7 +7182,7 @@
    "amount": "557.3094117647059"
   },
   {
-   "id": "i191",
+   "id": "i195",
    "policyId": "p186",
    "clientId": "c56",
    "carId": "car93",
@@ -7165,7 +7194,7 @@
    "amount": "557.3094117647059"
   },
   {
-   "id": "i192",
+   "id": "i196",
    "policyId": "p205",
    "clientId": "c59",
    "carId": "car97",
@@ -7177,7 +7206,7 @@
    "amount": "138.85029411764705"
   },
   {
-   "id": "i193",
+   "id": "i197",
    "policyId": "p205",
    "clientId": "c59",
    "carId": "car97",
@@ -7189,7 +7218,7 @@
    "amount": "138.85029411764705"
   },
   {
-   "id": "i194",
+   "id": "i198",
    "policyId": "p205",
    "clientId": "c59",
    "carId": "car97",
@@ -7201,7 +7230,7 @@
    "amount": "138.85029411764705"
   },
   {
-   "id": "i195",
+   "id": "i199",
    "policyId": "p205",
    "clientId": "c59",
    "carId": "car97",
@@ -7213,7 +7242,7 @@
    "amount": "138.85029411764705"
   },
   {
-   "id": "i196",
+   "id": "i200",
    "policyId": "p218",
    "clientId": "c19",
    "carId": "car86",
@@ -7225,7 +7254,7 @@
    "amount": "1007.1"
   },
   {
-   "id": "i197",
+   "id": "i201",
    "policyId": "p218",
    "clientId": "c19",
    "carId": "car86",
@@ -7237,7 +7266,7 @@
    "amount": "1007.1"
   },
   {
-   "id": "i198",
+   "id": "i202",
    "policyId": "p218",
    "clientId": "c19",
    "carId": "car86",
@@ -7249,7 +7278,7 @@
    "amount": "1007.1"
   },
   {
-   "id": "i199",
+   "id": "i203",
    "policyId": "p218",
    "clientId": "c19",
    "carId": "car86",
@@ -7261,7 +7290,7 @@
    "amount": "1007.1"
   },
   {
-   "id": "i200",
+   "id": "i204",
    "policyId": "p225",
    "clientId": "c20",
    "carId": "car25",
@@ -7273,7 +7302,7 @@
    "amount": "374.0635294117647"
   },
   {
-   "id": "i201",
+   "id": "i205",
    "policyId": "p225",
    "clientId": "c20",
    "carId": "car25",
@@ -7285,7 +7314,7 @@
    "amount": "374.0635294117647"
   },
   {
-   "id": "i202",
+   "id": "i206",
    "policyId": "p225",
    "clientId": "c20",
    "carId": "car25",
@@ -7297,7 +7326,7 @@
    "amount": "374.0635294117647"
   },
   {
-   "id": "i203",
+   "id": "i207",
    "policyId": "p225",
    "clientId": "c20",
    "carId": "car25",
@@ -7309,7 +7338,7 @@
    "amount": "374.0635294117647"
   },
   {
-   "id": "i204",
+   "id": "i208",
    "policyId": "p226",
    "clientId": "c17",
    "carId": "car87",
@@ -7321,7 +7350,7 @@
    "amount": "726.01"
   },
   {
-   "id": "i205",
+   "id": "i209",
    "policyId": "p226",
    "clientId": "c17",
    "carId": "car87",
@@ -7333,7 +7362,7 @@
    "amount": "726.01"
   },
   {
-   "id": "i206",
+   "id": "i210",
    "policyId": "p226",
    "clientId": "c17",
    "carId": "car87",
@@ -7345,7 +7374,7 @@
    "amount": "726.01"
   },
   {
-   "id": "i207",
+   "id": "i211",
    "policyId": "p226",
    "clientId": "c17",
    "carId": "car87",
@@ -7357,7 +7386,7 @@
    "amount": "726.01"
   },
   {
-   "id": "i208",
+   "id": "i212",
    "policyId": "p232",
    "clientId": "c65",
    "carId": "car106",
@@ -7369,7 +7398,7 @@
    "amount": "256.4794117647059"
   },
   {
-   "id": "i209",
+   "id": "i213",
    "policyId": "p232",
    "clientId": "c65",
    "carId": "car106",
@@ -7381,7 +7410,7 @@
    "amount": "256.4794117647059"
   },
   {
-   "id": "i210",
+   "id": "i214",
    "policyId": "p232",
    "clientId": "c65",
    "carId": "car106",
@@ -7393,7 +7422,7 @@
    "amount": "256.4794117647059"
   },
   {
-   "id": "i211",
+   "id": "i215",
    "policyId": "p232",
    "clientId": "c65",
    "carId": "car106",
@@ -7405,7 +7434,7 @@
    "amount": "256.4794117647059"
   },
   {
-   "id": "i212",
+   "id": "i216",
    "policyId": "p235",
    "clientId": "c67",
    "carId": "car108",
@@ -7417,7 +7446,7 @@
    "amount": "104.65"
   },
   {
-   "id": "i213",
+   "id": "i217",
    "policyId": "p235",
    "clientId": "c67",
    "carId": "car108",
@@ -7429,7 +7458,7 @@
    "amount": "104.65"
   },
   {
-   "id": "i214",
+   "id": "i218",
    "policyId": "p235",
    "clientId": "c67",
    "carId": "car108",
@@ -7441,7 +7470,7 @@
    "amount": "104.65"
   },
   {
-   "id": "i215",
+   "id": "i219",
    "policyId": "p235",
    "clientId": "c67",
    "carId": "car108",
@@ -7453,7 +7482,7 @@
    "amount": "104.65"
   },
   {
-   "id": "i216",
+   "id": "i220",
    "policyId": "p243",
    "clientId": "c26",
    "carId": "car34",
@@ -7465,7 +7494,7 @@
    "amount": "0"
   },
   {
-   "id": "i217",
+   "id": "i221",
    "policyId": "p243",
    "clientId": "c26",
    "carId": "car34",
@@ -7477,7 +7506,7 @@
    "amount": "0"
   },
   {
-   "id": "i218",
+   "id": "i222",
    "policyId": "p243",
    "clientId": "c26",
    "carId": "car34",
@@ -7489,7 +7518,7 @@
    "amount": "0"
   },
   {
-   "id": "i219",
+   "id": "i223",
    "policyId": "p243",
    "clientId": "c26",
    "carId": "car34",
@@ -7501,7 +7530,7 @@
    "amount": "0"
   },
   {
-   "id": "i220",
+   "id": "i224",
    "policyId": "p244",
    "clientId": "c27",
    "carId": "car35",
@@ -7513,7 +7542,7 @@
    "amount": "308.5349019607843"
   },
   {
-   "id": "i221",
+   "id": "i225",
    "policyId": "p244",
    "clientId": "c27",
    "carId": "car35",
@@ -7525,7 +7554,7 @@
    "amount": "308.5349019607843"
   },
   {
-   "id": "i222",
+   "id": "i226",
    "policyId": "p244",
    "clientId": "c27",
    "carId": "car35",
@@ -7537,7 +7566,7 @@
    "amount": "308.5349019607843"
   },
   {
-   "id": "i223",
+   "id": "i227",
    "policyId": "p244",
    "clientId": "c27",
    "carId": "car35",
@@ -7549,8 +7578,56 @@
    "amount": "308.5349019607843"
   },
   {
-   "id": "i224",
-   "policyId": "p266",
+   "id": "i228",
+   "policyId": "p257",
+   "clientId": "c2",
+   "carId": "car43",
+   "type": "Вноска",
+   "no": 1,
+   "of": 4,
+   "date": "2026-12-13",
+   "note": "",
+   "amount": "91.27"
+  },
+  {
+   "id": "i229",
+   "policyId": "p257",
+   "clientId": "c2",
+   "carId": "car43",
+   "type": "Вноска",
+   "no": 2,
+   "of": 4,
+   "date": "2027-03-13",
+   "note": "",
+   "amount": "91.27"
+  },
+  {
+   "id": "i230",
+   "policyId": "p257",
+   "clientId": "c2",
+   "carId": "car43",
+   "type": "Вноска",
+   "no": 3,
+   "of": 4,
+   "date": "2027-06-13",
+   "note": "",
+   "amount": "91.27"
+  },
+  {
+   "id": "i231",
+   "policyId": "p257",
+   "clientId": "c2",
+   "carId": "car43",
+   "type": "Вноска",
+   "no": 4,
+   "of": 4,
+   "date": "2027-09-13",
+   "note": "",
+   "amount": "91.27"
+  },
+  {
+   "id": "i232",
+   "policyId": "p263",
    "clientId": "c52",
    "carId": "car51",
    "type": "Вноска",
@@ -7561,8 +7638,8 @@
    "amount": ""
   },
   {
-   "id": "i225",
-   "policyId": "p266",
+   "id": "i233",
+   "policyId": "p263",
    "clientId": "c52",
    "carId": "car51",
    "type": "Вноска",
@@ -7573,8 +7650,8 @@
    "amount": ""
   },
   {
-   "id": "i226",
-   "policyId": "p266",
+   "id": "i234",
+   "policyId": "p263",
    "clientId": "c52",
    "carId": "car51",
    "type": "Вноска",
@@ -7585,8 +7662,8 @@
    "amount": ""
   },
   {
-   "id": "i227",
-   "policyId": "p266",
+   "id": "i235",
+   "policyId": "p263",
    "clientId": "c52",
    "carId": "car51",
    "type": "Вноска",
@@ -7597,10 +7674,10 @@
    "amount": ""
   },
   {
-   "id": "i228",
-   "policyId": "p271",
+   "id": "i236",
+   "policyId": "p268",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 1,
    "of": 4,
@@ -7609,10 +7686,10 @@
    "amount": ""
   },
   {
-   "id": "i229",
-   "policyId": "p271",
+   "id": "i237",
+   "policyId": "p268",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 2,
    "of": 4,
@@ -7621,10 +7698,10 @@
    "amount": ""
   },
   {
-   "id": "i230",
-   "policyId": "p271",
+   "id": "i238",
+   "policyId": "p268",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 3,
    "of": 4,
@@ -7633,10 +7710,10 @@
    "amount": ""
   },
   {
-   "id": "i231",
-   "policyId": "p271",
+   "id": "i239",
+   "policyId": "p268",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 4,
    "of": 4,
@@ -7645,10 +7722,10 @@
    "amount": ""
   },
   {
-   "id": "i232",
-   "policyId": "p272",
+   "id": "i240",
+   "policyId": "p269",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 1,
    "of": 4,
@@ -7657,10 +7734,10 @@
    "amount": ""
   },
   {
-   "id": "i233",
-   "policyId": "p272",
+   "id": "i241",
+   "policyId": "p269",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 2,
    "of": 4,
@@ -7669,10 +7746,10 @@
    "amount": ""
   },
   {
-   "id": "i234",
-   "policyId": "p272",
+   "id": "i242",
+   "policyId": "p269",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 3,
    "of": 4,
@@ -7681,10 +7758,10 @@
    "amount": ""
   },
   {
-   "id": "i235",
-   "policyId": "p272",
+   "id": "i243",
+   "policyId": "p269",
    "clientId": "c35",
-   "carId": "car119",
+   "carId": "car117",
    "type": "Вноска",
    "no": 4,
    "of": 4,
@@ -10015,7 +10092,7 @@
    "plate": "CA5401TX",
    "polica": "1012610010569",
    "vnoska": "1/4",
-   "date": "2026-09-02",
+   "date": "2027-09-02",
    "suma": "75",
    "type": "КАСКО",
    "carId": "car36",
@@ -10933,29 +11010,16 @@
   },
   {
    "month": "Декември",
-   "client": "Kosyo Anto",
-   "car": "Outlender",
-   "plate": "CA4635TM",
-   "polica": "399.93",
-   "vnoska": "1/1",
-   "date": "2026-12-02",
-   "suma": "",
-   "type": "КАСКО",
-   "carId": "car115",
-   "row": 251
-  },
-  {
-   "month": "Декември",
    "client": "Rosen i30",
    "car": "Hyundai 130",
    "plate": "CA5401TX",
    "polica": "1012610010569",
    "vnoska": "2/4",
-   "date": "2026-09-02",
+   "date": "2027-09-02",
    "suma": "75",
    "type": "КАСКО",
    "carId": "car36",
-   "row": 252
+   "row": 251
   },
   {
    "month": "Декември",
@@ -10968,7 +11032,7 @@
    "suma": "1207.65",
    "type": "КАСКО",
    "carId": "car91",
-   "row": 253
+   "row": 252
   },
   {
    "month": "Декември",
@@ -10978,75 +11042,62 @@
    "polica": "1012610006786",
    "vnoska": "2,3,4/4",
    "date": "2027-06-05",
-   "suma": "771.8632352941177",
+   "suma": "0",
    "type": "КАСКО",
    "carId": "car38",
-   "row": 254
+   "row": 253
   },
   {
    "month": "Декември",
    "client": "Kosyo",
    "car": "Peugeot 208",
    "plate": "EA7003AB",
-   "polica": "1620.17",
+   "polica": "1012610014467",
    "vnoska": "1/1",
-   "date": "2026-12-05",
-   "suma": "",
+   "date": "2027-12-05",
+   "suma": "708.4",
    "type": "КАСКО",
-   "carId": "car116",
+   "carId": "car115",
+   "row": 254
+  },
+  {
+   "month": "Декември",
+   "client": "Anto",
+   "car": "VW Passat",
+   "plate": "CB0664TA",
+   "polica": "1012610014627",
+   "vnoska": "1/1",
+   "date": "2027-12-07",
+   "suma": "495.72",
+   "type": "КАСКО",
+   "carId": "car39",
    "row": 255
   },
   {
    "month": "Декември",
-   "client": "Kosyo Petya",
-   "car": "LExus",
-   "plate": "CB0690CM",
+   "client": "Anto",
+   "car": "VW Passat",
+   "plate": "CB0664TA",
    "polica": "",
-   "vnoska": "1/1",
-   "date": "2026-12-04",
-   "suma": "",
+   "vnoska": "",
+   "date": "2027-12-08",
+   "suma": "0",
    "type": "",
-   "carId": "car117",
+   "carId": "car39",
    "row": 256
-  },
-  {
-   "month": "Декември",
-   "client": "Anto",
-   "car": "VW Passat",
-   "plate": "CB0664TA",
-   "polica": "252.33",
-   "vnoska": "1/4",
-   "date": "2026-12-07",
-   "suma": "",
-   "type": "КАСКО",
-   "carId": "car39",
-   "row": 257
-  },
-  {
-   "month": "Декември",
-   "client": "Anto",
-   "car": "VW Passat",
-   "plate": "CB0664TA",
-   "polica": "349.97",
-   "vnoska": "1/1",
-   "date": "2026-12-08",
-   "suma": "",
-   "type": "КАСКО",
-   "carId": "car39",
-   "row": 258
   },
   {
    "month": "Декември",
    "client": "Sonya",
    "car": "BMW M235",
    "plate": "CB3636AT",
-   "polica": "1012510014655",
+   "polica": "1012610014709",
    "vnoska": "1/4",
    "date": "2026-12-09",
-   "suma": "223.43372549019608",
+   "suma": "204.93450980392157",
    "type": "КАСКО",
    "carId": "car40",
-   "row": 259
+   "row": 257
   },
   {
    "month": "Декември",
@@ -11059,20 +11110,20 @@
    "suma": "557.3094117647059",
    "type": "КАСКО",
    "carId": "car93",
-   "row": 260
+   "row": 258
   },
   {
    "month": "Декември",
    "client": "Fresh Print",
    "car": "Sprinter",
    "plate": "CA6726BT",
-   "polica": "1012510014891",
-   "vnoska": "4/4",
-   "date": "2026-12-13",
+   "polica": "1012610014990",
+   "vnoska": "1/4",
+   "date": "2027-12-13",
    "suma": "91.27",
    "type": "КАСКО",
    "carId": "car43",
-   "row": 261
+   "row": 259
   },
   {
    "month": "Декември",
@@ -11082,10 +11133,10 @@
    "polica": "1012610007374",
    "vnoska": "2/4",
    "date": "2027-06-17",
-   "suma": "299",
+   "suma": "0",
    "type": "КАСКО",
    "carId": "car22",
-   "row": 262
+   "row": 260
   },
   {
    "month": "Декември",
@@ -11098,33 +11149,20 @@
    "suma": "1714.37",
    "type": "КАСКО",
    "carId": "car114",
-   "row": 263
+   "row": 261
   },
   {
    "month": "Декември",
    "client": "Gele",
    "car": "VW Arteon",
    "plate": "CB0883PT",
-   "polica": "2060.18",
+   "polica": "1012610014922",
    "vnoska": "1/1",
-   "date": "2026-12-15",
-   "suma": "",
+   "date": "2027-12-15",
+   "suma": "1047.95",
    "type": "КАСКО",
    "carId": "car98",
-   "row": 264
-  },
-  {
-   "month": "Декември",
-   "client": "Fresh Print",
-   "car": "Caddy",
-   "plate": "CA7390HB",
-   "polica": "BG/33/126003263370",
-   "vnoska": "1/1",
-   "date": "2027-09-19",
-   "suma": "188.45",
-   "type": "ГО",
-   "carId": "car47",
-   "row": 265
+   "row": 262
   },
   {
    "month": "Декември",
@@ -11137,7 +11175,7 @@
    "suma": "94.62960784313725",
    "type": "КАСКО",
    "carId": "car49",
-   "row": 266
+   "row": 263
   },
   {
    "month": "Декември",
@@ -11150,7 +11188,7 @@
    "suma": "278.07",
    "type": "КАСКО",
    "carId": "car51",
-   "row": 267
+   "row": 264
   },
   {
    "month": "Декември",
@@ -11163,7 +11201,7 @@
    "suma": "",
    "type": "КАСКО",
    "carId": "car51",
-   "row": 268
+   "row": 265
   },
   {
    "month": "Декември",
@@ -11176,7 +11214,7 @@
    "suma": "",
    "type": "КАСКО",
    "carId": "car52",
-   "row": 269
+   "row": 266
   },
   {
    "month": "Декември",
@@ -11188,8 +11226,8 @@
    "date": "2026-12-23",
    "suma": "",
    "type": "",
-   "carId": "car118",
-   "row": 270
+   "carId": "car116",
+   "row": 267
   },
   {
    "month": "Декември",
@@ -11201,8 +11239,8 @@
    "date": "2026-12-23",
    "suma": "",
    "type": "КАСКО",
-   "carId": "car118",
-   "row": 271
+   "carId": "car116",
+   "row": 268
   },
   {
    "month": "Декември",
@@ -11215,7 +11253,7 @@
    "suma": "160.48",
    "type": "КАСКО",
    "carId": "car53",
-   "row": 272
+   "row": 269
   },
   {
    "month": "Декември",
@@ -11227,8 +11265,8 @@
    "date": "2026-12-23",
    "suma": "",
    "type": "КАСКО",
-   "carId": "car119",
-   "row": 273
+   "carId": "car117",
+   "row": 270
   },
   {
    "month": "Декември",
@@ -11240,8 +11278,8 @@
    "date": "2026-12-28",
    "suma": "",
    "type": "КАСКО",
-   "carId": "car119",
-   "row": 274
+   "carId": "car117",
+   "row": 271
   },
   {
    "month": "Декември",
@@ -11254,7 +11292,7 @@
    "suma": "183.79",
    "type": "КАСКО",
    "carId": "car54",
-   "row": 275
+   "row": 272
   },
   {
    "month": "Декември",
@@ -11267,7 +11305,7 @@
    "suma": "163.79",
    "type": "КАСКО",
    "carId": "car56",
-   "row": 276
+   "row": 273
   }
  ],
  "tableMonths": [
@@ -11297,9 +11335,9 @@
    "Септември": 1031.56,
    "Октомври": 1704.64,
    "Ноември": 1893.49,
-   "Декември": 777.59
+   "Декември": 752.55
   },
-  "total": 19126.85,
-  "rows": 252
+  "total": 19101.8,
+  "rows": 254
  }
 }
