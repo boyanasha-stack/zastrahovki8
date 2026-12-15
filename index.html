@@ -320,21 +320,27 @@ function actionBtns(kind,id,issued,done,carId){
 function stToggle(k,id,carId){ toggle(k,id); toast('Запазено'); render(); if(carId) openCar(carId); }
 
 function renderScheduled(){
-  /* ⭐ Вноска НЕ изчезва само защото датата е минала — остава като „Просрочена",
-     докато не бъде отбелязана като платена.
-     НО: не показваме нищо по-старо от 1 година (365 дни), за да не излизат
-     вноски от 2023 г. Правилото важи и за вноски, и за подновявания. */
-  var HORIZON_BACK = 365;
+  /* ⭐ „Предстоящи" = ТЕКУЩИЯТ месец + СЛЕДВАЩИЯТ месец.
+     Показват се ВСИЧКИ събития в този прозорец (вкл. просрочени —
+     остават, докато не се отбележат като платени).
+     Всичко по-нататък е в таб „Таблица". */
+
+  var now = new Date();
+  var from = new Date(now.getFullYear(), now.getMonth(), 1);        // 1-во число на текущия месец
+  var to   = new Date(now.getFullYear(), now.getMonth() + 2, 0, 23, 59, 59);  // последен ден на следващия
+
   var ev=allEvents().filter(function(x){
-    var d=daysUntil(x.date);
-    if(d===null) return false;
-    return d >= -HORIZON_BACK;       // по-старо от 1 година → скрито
+    var d = pd(x.date);
+    if(!d) return false;
+    return d >= from && d <= to;
   });
-  // подреди: най-старото (просроченото) първо
   ev.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
-  var html='<div class="section-title">📅 Предстоящи събития ('+ev.length+')</div>'
-    +'<div class="meta" style="font-size:11px;color:var(--muted);margin:-4px 2px 10px;">обновено '+new Date().toLocaleString('bg-BG')+'</div>';
-  if(!ev.length){ html+='<div class="empty">Няма предстоящи събития.</div>'; $('main').innerHTML=html; return; }
+
+  var mNames=['Януари','Февруари','Март','Април','Май','Юни','Юли','Август','Септември','Октомври','Ноември','Декември'];
+  var nextMonth = new Date(now.getFullYear(), now.getMonth()+1, 1);
+  var html='<div class="section-title">📅 Предстоящи — '+mNames[now.getMonth()]+' + '+mNames[nextMonth.getMonth()]+' ('+ev.length+')</div>'
+    +'<div class="meta" style="font-size:11px;color:var(--muted);margin:-4px 2px 10px;">само текущия и следващия месец · всичко по-нататък: таб „Таблица"</div>';
+  if(!ev.length){ html+='<div class="empty">Няма предстоящи събития за този и следващия месец.</div>'; $('main').innerHTML=html; return; }
   ev.forEach(function(x){
     var d=daysUntil(x.date);
     var urg = d<=7?'<span class="badge danger">Време е</span>':(d<=15?'<span class="badge warn">Контакт</span>':(d<=30?'<span class="badge warn">Подновяване</span>':''));
@@ -413,8 +419,15 @@ function renderTable(){
 }
 
 function renderToday(){
-  var ev=allEvents().filter(function(x){ var d=daysUntil(x.date); return d!==null && d>=0 && d<=15; });
-  var html='<div class="section-title">✅ Опашка за днес / тази седмица</div>';
+  /* ✅ Опашка = просрочените (които не са платени) + днешните + до 7 дни.
+     Това е „какво да свърша сега" — не и всичко до 15 дни. */
+  var ev=allEvents().filter(function(x){
+    var d=daysUntil(x.date);
+    if(d===null) return false;
+    return d <= 7 || d < 0;
+  });
+  ev.sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+  var html='<div class="section-title">✅ Опашка — просрочени и до 7 дни ('+ev.length+')</div>';
   if(!ev.length){ html+='<div class="empty">Няма спешни за днес. 🎉</div>'; $('main').innerHTML=html; return; }
   ev.forEach(function(x){
     var d=daysUntil(x.date);
